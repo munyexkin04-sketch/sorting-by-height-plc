@@ -31,24 +31,13 @@ The line is stopped and the counters are cleared:
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    HMI["HMI in web browser<br/>CODESYS WebVisu"] <--> PLC["Soft PLC<br/>CODESYS Control Win V3 x64"]
-    PLC <-->|"Modbus TCP, port 502"| FIO["Factory I/O<br/>Sorting by Height (Basic)"]
-```
+![System architecture](images/system-architecture.png)
 
 CODESYS is the Modbus TCP **server**. Factory I/O is the **client**: it writes the sensor values and reads the motor commands.
 
 ## Sorting sequence
 
-```mermaid
-stateDiagram-v2
-    [*] --> Load
-    Load --> Settle: pallet fully on the transfer
-    Settle --> Transfer: after 0.3 s
-    Transfer --> Clear: pallet has passed the side sensor
-    Clear --> Load: after 0.5 s
-```
+![Sorting sequence](images/sorting-sequence.png)
 
 | Step | Name | What happens |
 |---|---|---|
